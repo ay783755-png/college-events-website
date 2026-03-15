@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sinhagad College of Engineering Events</title>
+
+<style>
+
+body{
+font-family:Arial,Helvetica,sans-serif;
+margin:0;
+background:#0f172a;
+color:white;
+}
+
+/* HEADER */
+
+header{
+background:
+linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url("https://images.unsplash.com/photo-1492684223066-81342ee5ff30");
+background-size:cover;
+background-position:center;
+padding:120px 20px;
+text-align:center;
+}
+
+/* TITLE ANIMATION (ONLY ADDITION) */
+
+header h1{
+font-size:42px;
+animation:floatTitle 4s ease-in-out infinite;
+text-shadow:0 0 15px rgba(255,255,255,0.7);
+}
+
+@keyframes floatTitle{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-12px);}
+100%{transform:translateY(0px);}
+}
+
+/* NAVBAR */
+
+nav{
+background:#020617;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+nav a{
+color:white;
+padding:14px 20px;
+text-decoration:none;
+}
+
+nav a:hover{
+background:#334155;
+}
+
+/* CONTAINER */
+
+.container{
+padding:20px;
+max-width:1100px;
+margin:auto;
+}
+
+/* EVENTS */
+
+.events-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.card{
+background:#1e293b;
+padding:15px;
+border-radius:10px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+border-radius:8px;
+margin-bottom:10px;
+}
+
+/* GALLERY BUTTON */
+
+.gallery-btn{
+display:block;
+margin:30px auto;
+padding:12px 20px;
+background:#2563eb;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* FULL GALLERY */
+
+.gallery-page{
+display:none;
+padding:20px;
+}
+
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+}
+
+.gallery-grid img{
+width:100%;
+border-radius:10px;
+}
+
+/* FORM */
+
+input,select{
+padding:10px;
+width:100%;
+margin:8px 0;
+border-radius:5px;
+border:none;
+}
+
+button{
+background:#2563eb;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.feedback-box{
+display:none;
+}
+
+iframe{
+width:100%;
+border:none;
+}
+
+/* FOOTER */
+
+footer{
+background:#020617;
+text-align:center;
+padding:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Sinhagad College of Engineering</h1>
+<p>College Event Information Portal</p>
+</header>
+
+<nav>
+<a href="#events">Events</a>
+<a href="#register">Register</a>
+<a href="#feedback">Feedback</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="container" id="events">
+<h2>Upcoming Events</h2>
+
+<div class="events-grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+<h3>Tech Fest 2026</h3>
+<p><b>Date:</b> 15 April 2026</p>
+<p><b>Time:</b> 10:00 AM – 5:00 PM</p>
+<p><b>Location:</b> College Auditorium</p>
+<p><b>Description:</b> Coding competitions, robotics showcase, AI workshops and hackathons for engineering students.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1517649763962-0c623066013b">
+<h3>Sports Day</h3>
+<p><b>Date:</b> 25 April 2026</p>
+<p><b>Time:</b> 9:00 AM – 6:00 PM</p>
+<p><b>Location:</b> College Sports Ground</p>
+<p><b>Description:</b> Cricket, football, athletics, relay races and team competitions for students.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1506157786151-b8491531f063">
+<h3>Cultural Festival</h3>
+<p><b>Date:</b> 5 May 2026</p>
+<p><b>Time:</b> 11:00 AM – 8:00 PM</p>
+<p><b>Location:</b> Main Campus Hall</p>
+<p><b>Description:</b> Dance battles, live music, drama shows and student talent competitions.</p>
+</div>
+
+</div>
+
+<button class="gallery-btn" onclick="openGallery()">View Event Gallery</button>
+</div>
+
+<!-- FULL GALLERY PAGE -->
+
+<div class="gallery-page" id="galleryPage">
+<h2 style="text-align:center;">Event Gallery</h2>
+
+<div class="gallery-grid">
+<img src="https://images.unsplash.com/photo-1503428593586-e225b39bddfe">
+<img src="https://images.unsplash.com/photo-1511578314322-379afb476865">
+<img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7">
+<img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c">
+</div>
+
+<br>
+
+<button onclick="closeGallery()">Back to Events</button>
+
+</div>
+
+<div class="container" id="register">
+<div class="card">
+
+<h2>Event Registration</h2>
+
+<form onsubmit="submitForm(event)">
+
+<label>Name</label>
+<input type="text" required>
+
+<label>Email</label>
+<input type="email" required>
+
+<select>
+<option>Tech Fest 2026</option>
+<option>Sports Day</option>
+<option>Cultural Festival</option>
+</select>
+
+<button type="submit">Register</button>
+
+</form>
+
+<p id="msg"></p>
+
+</div>
+</div>
+
+<!-- FEEDBACK SECTION (UNCHANGED) -->
+
+<div class="container" id="feedback">
+<div class="card">
+
+<h2>Student Feedback</h2>
+
+<button onclick="toggleFeedback()">Open Feedback Form</button>
+
+<div class="feedback-box" id="feedbackBox">
+
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdtFUATSUCzX69JkhR1pnK0xUH-7PundgKxe3HKwF7gbMH9ig/viewform?embedded=true" height="1200"></iframe>
+
+</div>
+
+</div>
+</div>
+
+<div class="container" id="contact">
+<div class="card">
+
+<h2>Contact</h2>
+
+<p>Email: scoe.events@gmail.com</p>
+<p>Phone: +91 9876543210</p>
+<p>Address: Sinhagad College of Engineering, Pune</p>
+
+</div>
+</div>
+
+<footer>
+© 2026 Sinhagad College of Engineering Event Portal
+</footer>
+
+<script>
+
+function submitForm(e){
+e.preventDefault();
+document.getElementById("msg").innerText="Registration submitted successfully!";
+}
+
+function toggleFeedback(){
+var box=document.getElementById("feedbackBox");
+box.style.display = box.style.display==="block" ? "none" : "block";
+}
+
+function openGallery(){
+document.getElementById("galleryPage").style.display="block";
+}
+
+function closeGallery(){
+document.getElementById("galleryPage").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
